@@ -1,0 +1,14 @@
+[
+{
+  "directory": "D:/Yaelle/Ab-ecole/Superieur/ESIEE-E3/Cours/Info/C++/projet/S1-snake/build",
+  "command": "C:\\mingw64\\bin\\g++.exe  @CMakeFiles\\snake.dir\\includes_CXX.rsp -g -o CMakeFiles\\snake.dir\\src\\main.cpp.obj -c D:\\Yaelle\\Ab-ecole\\Superieur\\ESIEE-E3\\Cours\\Info\\C++\\projet\\S1-snake\\src\\main.cpp",
+  "file": "D:/Yaelle/Ab-ecole/Superieur/ESIEE-E3/Cours/Info/C++/projet/S1-snake/src/main.cpp",
+  "output": "CMakeFiles/snake.dir/src/main.cpp.obj"
+},
+{
+  "directory": "D:/Yaelle/Ab-ecole/Superieur/ESIEE-E3/Cours/Info/C++/projet/S1-snake/build",
+  "command": "C:\\mingw64\\bin\\g++.exe  @CMakeFiles\\snake.dir\\includes_CXX.rsp -g -o CMakeFiles\\snake.dir\\lib\\random.cpp.obj -c D:\\Yaelle\\Ab-ecole\\Superieur\\ESIEE-E3\\Cours\\Info\\C++\\projet\\S1-snake\\lib\\random.cpp",
+  "file": "D:/Yaelle/Ab-ecole/Superieur/ESIEE-E3/Cours/Info/C++/projet/S1-snake/lib/random.cpp",
+  "output": "CMakeFiles/snake.dir/lib/random.cpp.obj"
+}
+]
