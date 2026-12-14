@@ -7,19 +7,19 @@ bool limites_plateau(snake &s, plateau plateau)
 {
     bool verif = true;
 
-    if (s.tete.x == 1)
+    if (s.tete.x == 0)
     {
         verif = false;
     }
-    else if (s.tete.y == 1)
+    else if (s.tete.y == 0)
     {
         verif = false;
     }
-    else if (s.tete.x == plateau.width)
+    else if (s.tete.x == plateau.width-1)
     {
         verif = false;
     }
-    else if (s.tete.y == plateau.height)
+    else if (s.tete.y == plateau.height-1)
     {
         verif = false;
     }

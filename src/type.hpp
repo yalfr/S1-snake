@@ -39,4 +39,5 @@ struct affichage
     std::vector<position> bordures;
     std::vector<position> nourriture;
     std::vector<position> snake;
+    std::vector<position> tete;
 };

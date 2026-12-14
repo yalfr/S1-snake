@@ -6,14 +6,6 @@
 
 affichage draw(plateau const &taille, snake const &s, position const &nourriture)
 {
-    // std::vector<std::vector<position>> table_de_table;
-    // std::vector<position> plateau;
-    // std::vector<position> nourri;
-    // std::vector<position> snake;
-
-    // table_de_table.push_back(plateau);
-    // table_de_table.push_back(nourri);
-    // table_de_table.push_back(snake);
 
     affichage affichage;
 
@@ -34,7 +26,7 @@ affichage draw(plateau const &taille, snake const &s, position const &nourriture
             else if (current == s.tete)
             {
                 std::cout << 'O';
-                affichage.snake.push_back(current);
+                affichage.tete.push_back(current);
             }
 
             else if (current == nourriture)
