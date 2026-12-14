@@ -143,13 +143,19 @@ void snake_corps_deplacement(snake &s, position ancienne_tete)
     s.liste_position_snake[0] = ancienne_tete;
 }
 
-void manger_nourriture(snake &s, position nourriture, position ancienne_queue)
+// void manger_nourriture(snake &s, position nourriture, position ancienne_queue)
+// {
+//     if (s.tete == nourriture)
+//     {
+//         s.nb_rond++;
+//         s.liste_position_snake.push_back(ancienne_queue);
+//     }
+// }
+
+void manger_nourriture(snake &s, position ancienne_tete)
 {
-    if (s.tete == nourriture)
-    {
-        s.nb_rond++;
-        s.liste_position_snake.push_back(ancienne_queue);
-    }
+    s.nb_rond++;
+    s.liste_position_snake.push_back(ancienne_tete);
 }
 
 position spawn_food(plateau &plateau, snake &mon_snake)
@@ -165,11 +171,13 @@ position spawn_food(plateau &plateau, snake &mon_snake)
             toutes_les_positions.push_back(current_coor);
         }
     }
-    
-    
-    for (int i{0}; i < toutes_les_positions.size() - 1; i++){
-        for (int y{0}; y < mon_snake.liste_position_snake.size() - 1; y++){
-            if (toutes_les_positions[i]==mon_snake.liste_position_snake[y]){
+
+    for (int i{0}; i < toutes_les_positions.size() - 1; i++)
+    {
+        for (int y{0}; y < mon_snake.liste_position_snake.size() - 1; y++)
+        {
+            if (toutes_les_positions[i] == mon_snake.liste_position_snake[y])
+            {
                 toutes_les_positions.erase(toutes_les_positions.begin() + i);
             }
         }
@@ -178,8 +186,6 @@ position spawn_food(plateau &plateau, snake &mon_snake)
     position nourriture = toutes_les_positions[x];
     return nourriture;
 }
-
-
 
 std::vector<position> ajouter_differences(std::vector<position> const &a,
                                           std::vector<position> const &b)
@@ -463,7 +469,6 @@ int main()
             // position ancienne_queue = mon_snake.liste_position_snake.empty();
             // Vide toutes les touches en attente sans bloquer la boucle de jeu
 
-
             while (std::optional<terminal_ctrl::KeyCode> const key{terminal_ctrl::get_key_non_blocking()})
             {
                 if (*key == terminal_ctrl::KeyCode::KEY_UP)
@@ -491,8 +496,10 @@ int main()
             }
 
             position ancienne_tete = mon_snake.tete;
+            bool mange = false;
             position ancienne_queue;
 
+            snake_deplacement_tete(mon_snake);
             if (mon_snake.liste_position_snake.empty())
             {
                 ancienne_queue = mon_snake.tete;
@@ -501,14 +508,20 @@ int main()
             {
                 ancienne_queue = mon_snake.liste_position_snake.back();
             }
-            snake_deplacement_tete(mon_snake);
             snake_corps_deplacement(mon_snake, ancienne_tete);
             if (mon_snake.tete == nourriture)
             {
-                manger_nourriture(mon_snake, nourriture, ancienne_queue);
+                mange = true;
+                manger_nourriture(mon_snake, ancienne_tete);
                 nourriture = spawn_food(mon_plateau, mon_snake);
             }
             // collisions
+
+            if (!mange)
+            {
+                snake_corps_deplacement(mon_snake, ancienne_tete);
+            }
+
             if (!limites_plateau(mon_snake, mon_plateau) || !limites_snake(mon_snake))
             {
                 running = false;
@@ -522,7 +535,14 @@ int main()
                 actuel.snake.push_back(mon_snake.liste_position_snake[k]);
             }
             std::vector<position> diff_nourriture = ajouter_differences(prec.nourriture, actuel.nourriture);
-            std::vector<position> diff_snake = ajouter_differences(prec.snake, actuel.snake);
+
+            // std::vector<position> diff_snake = ajouter_differences(prec.snake, actuel.snake);
+
+            std::vector<position> cases_maj = prec.snake;
+            for (std::size_t i{0}; i < actuel.snake.size(); ++i)
+            {
+                cases_maj.push_back(actuel.snake[i]);
+            }
             // mettre dans une fonction
             for (std::size_t i{0}; i < diff_nourriture.size(); ++i)
             {
@@ -542,9 +562,9 @@ int main()
                 }
             }
 
-            for (std::size_t i{0}; i < diff_snake.size(); ++i)
+            for (std::size_t i{0}; i < cases_maj.size(); ++i)
             {
-                position pos = diff_snake[i];
+                position pos = cases_maj[i];
                 terminal_ctrl::set_cursor_position(pos.x, pos.y);
                 if (pos == mon_snake.tete)
                 {
