@@ -3,45 +3,48 @@
 #include <thread>
 #include "random.hpp"
 #include <terminal_ctrl.hpp>
-struct position
-{
-    int x;
-    int y;
-};
+#include "display.hpp"
+#include "type.hpp"
+#include "limites.hpp"
+// struct position
+// {
+//     int x;
+//     int y;
+// };
 
-bool operator==(position const &a, position const &b)
-{
-    return a.x == b.x && a.y == b.y;
-}
+// bool operator==(position const &a, position const &b)
+// {
+//     return a.x == b.x && a.y == b.y;
+// }
 
-struct affichage
-{
-    std::vector<position> bordures;
-    std::vector<position> nourriture;
-    std::vector<position> snake;
-};
+// struct affichage
+// {
+//     std::vector<position> bordures;
+//     std::vector<position> nourriture;
+//     std::vector<position> snake;
+// };
 
-struct plateau
-{
-    int width;
-    int height;
-};
+// struct plateau
+// {
+//     int width;
+//     int height;
+// };
 
-enum class Direction
-{
-    Right,
-    Down,
-    Left,
-    Up,
-};
+// enum class Direction
+// {
+//     Right,
+//     Down,
+//     Left,
+//     Up,
+// };
 
-struct snake
-{
-    position tete{};
-    std::vector<position> liste_position_snake;
-    Direction current_direction{};
-    int nb_rond;
-};
+// struct snake
+// {
+//     position tete{};
+//     std::vector<position> liste_position_snake;
+//     Direction current_direction{};
+//     int nb_rond;
+// };
 
 void debut_snake(snake &s)
 {
@@ -71,42 +74,42 @@ position snake_deplacement_tete(snake &s)
     return s.tete;
 }
 
-bool limites_plateau(snake &s, plateau plateau)
-{
-    bool verif = true;
+// bool limites_plateau(snake &s, plateau plateau)
+// {
+//     bool verif = true;
 
-    if (s.tete.x == 1)
-    {
-        verif = false;
-    }
-    else if (s.tete.y == 1)
-    {
-        verif = false;
-    }
-    else if (s.tete.x == plateau.width)
-    {
-        verif = false;
-    }
-    else if (s.tete.y == plateau.height)
-    {
-        verif = false;
-    }
-    return verif;
-}
+//     if (s.tete.x == 1)
+//     {
+//         verif = false;
+//     }
+//     else if (s.tete.y == 1)
+//     {
+//         verif = false;
+//     }
+//     else if (s.tete.x == plateau.width)
+//     {
+//         verif = false;
+//     }
+//     else if (s.tete.y == plateau.height)
+//     {
+//         verif = false;
+//     }
+//     return verif;
+// }
 
-bool limites_snake(snake &s)
-{
-    bool verif = true;
+// bool limites_snake(snake &s)
+// {
+//     bool verif = true;
 
-    for (std::size_t i{0}; i < s.liste_position_snake.size(); i++)
-    {
-        if (s.tete == s.liste_position_snake[i])
-        {
-            verif = false;
-        }
-    }
-    return verif;
-}
+//     for (std::size_t i{0}; i < s.liste_position_snake.size(); i++)
+//     {
+//         if (s.tete == s.liste_position_snake[i])
+//         {
+//             verif = false;
+//         }
+//     }
+//     return verif;
+// }
 
 void snake_corps_deplacement(snake &s, position ancienne_tete)
 {
@@ -143,19 +146,13 @@ void snake_corps_deplacement(snake &s, position ancienne_tete)
     s.liste_position_snake[0] = ancienne_tete;
 }
 
-// void manger_nourriture(snake &s, position nourriture, position ancienne_queue)
-// {
-//     if (s.tete == nourriture)
-//     {
-//         s.nb_rond++;
-//         s.liste_position_snake.push_back(ancienne_queue);
-//     }
-// }
-
-void manger_nourriture(snake &s, position ancienne_tete)
+void manger_nourriture(snake &s, position nourriture, position ancienne_queue)
 {
-    s.nb_rond++;
-    s.liste_position_snake.push_back(ancienne_tete);
+    if (s.tete == nourriture)
+    {
+        s.nb_rond++;
+        s.liste_position_snake.push_back(ancienne_queue);
+    }
 }
 
 position spawn_food(plateau &plateau, snake &mon_snake)
@@ -171,13 +168,11 @@ position spawn_food(plateau &plateau, snake &mon_snake)
             toutes_les_positions.push_back(current_coor);
         }
     }
-
-    for (int i{0}; i < toutes_les_positions.size() - 1; i++)
-    {
-        for (int y{0}; y < mon_snake.liste_position_snake.size() - 1; y++)
-        {
-            if (toutes_les_positions[i] == mon_snake.liste_position_snake[y])
-            {
+    
+    
+    for (int i{0}; i < toutes_les_positions.size() - 1; i++){
+        for (int y{0}; y < mon_snake.liste_position_snake.size() - 1; y++){
+            if (toutes_les_positions[i]==mon_snake.liste_position_snake[y]){
                 toutes_les_positions.erase(toutes_les_positions.begin() + i);
             }
         }
@@ -227,201 +222,201 @@ std::vector<position> ajouter_differences(std::vector<position> const &a,
     return difference;
 }
 // draw
-void display_plateau(plateau taille)
-{
-    int n = taille.height - 1;
-    int p = taille.width - 1;
+// void display_plateau(plateau taille)
+// {
+//     int n = taille.height - 1;
+//     int p = taille.width - 1;
 
-    for (int i = 0; i <= p; i++)
-    {
-        if (i == 0)
-        {
-            for (int j = 0; j <= n; j++)
-            {
-                std::cout << "*";
-            }
-        }
-        else if (i == p)
-        {
-            for (int s = 0; s <= n; s++)
-            {
-                std::cout << "*";
-            }
-        }
-        else
-        {
-            for (int Y = 0; Y <= n; Y++)
-            {
-                if (Y == 0)
-                {
-                    std::cout << "*";
-                }
-                else if (Y == n)
-                {
-                    std::cout << "*";
-                }
-                else
-                {
-                    std::cout << " ";
-                }
-            }
-        }
-        std::cout << std::endl;
-    }
-}
+//     for (int i = 0; i <= p; i++)
+//     {
+//         if (i == 0)
+//         {
+//             for (int j = 0; j <= n; j++)
+//             {
+//                 std::cout << "*";
+//             }
+//         }
+//         else if (i == p)
+//         {
+//             for (int s = 0; s <= n; s++)
+//             {
+//                 std::cout << "*";
+//             }
+//         }
+//         else
+//         {
+//             for (int Y = 0; Y <= n; Y++)
+//             {
+//                 if (Y == 0)
+//                 {
+//                     std::cout << "*";
+//                 }
+//                 else if (Y == n)
+//                 {
+//                     std::cout << "*";
+//                 }
+//                 else
+//                 {
+//                     std::cout << " ";
+//                 }
+//             }
+//         }
+//         std::cout << std::endl;
+//     }
+// }
 
-position display_nourriture(plateau taille, snake &s)
-{
-    int a = taille.height;
-    int b = taille.width;
+// position display_nourriture(plateau taille, snake &s)
+// {
+//     int a = taille.height;
+//     int b = taille.width;
 
-    int A = random_int(2, a);
-    int B = random_int(2, b);
+//     int A = random_int(2, a);
+//     int B = random_int(2, b);
 
-    position nourriture = {A, B};
+//     position nourriture = {A, B};
 
-    if (s.tete == nourriture)
-    {
-        A++;
-    }
-    for (std::size_t i{0}; i < s.liste_position_snake.size(); i++)
-    {
-        if (s.liste_position_snake[i].x == A && s.liste_position_snake[i].y == B)
-        {
-            A++;
-        }
-    }
+//     if (s.tete == nourriture)
+//     {
+//         A++;
+//     }
+//     for (std::size_t i{0}; i < s.liste_position_snake.size(); i++)
+//     {
+//         if (s.liste_position_snake[i].x == A && s.liste_position_snake[i].y == B)
+//         {
+//             A++;
+//         }
+//     }
 
-    int n = taille.height - 1;
-    int p = taille.width - 1;
-    for (int i = 0; i <= p; i++)
-    {
-        if (i == A)
-        {
-            for (int Y = 0; Y <= n; Y++)
-            {
-                if (Y == B)
-                {
-                    std::cout << ".";
-                }
-            }
-        }
-    }
-    return nourriture;
-}
+//     int n = taille.height - 1;
+//     int p = taille.width - 1;
+//     for (int i = 0; i <= p; i++)
+//     {
+//         if (i == A)
+//         {
+//             for (int Y = 0; Y <= n; Y++)
+//             {
+//                 if (Y == B)
+//                 {
+//                     std::cout << ".";
+//                 }
+//             }
+//         }
+//     }
+//     return nourriture;
+//}
 
-void display_snake(snake &snake, plateau taille)
-{
-    int n = taille.height - 1;
-    int p = taille.width - 1;
+// void display_snake(snake &snake, plateau taille)
+// {
+//     int n = taille.height - 1;
+//     int p = taille.width - 1;
 
-    for (int i = 0; i <= p; i++)
-    {
-        if (i == 0)
-        {
-            for (int j = 0; j <= n; j++)
-            {
-                std::cout << "*";
-            }
-        }
-        else if (i == p)
-        {
-            for (int s = 0; s <= n; s++)
-            {
-                std::cout << "*";
-            }
-        }
-        else
-        {
-            for (int Y = 0; Y <= n; Y++)
-            {
-                if (snake.tete.x == p && snake.tete.y == n)
-                {
-                    std::cout << "O";
-                }
-                if (Y == 0)
-                {
-                    std::cout << "*";
-                }
-                else if (Y == n)
-                {
-                    std::cout << "*";
-                }
-                else
-                {
-                    std::cout << " ";
-                }
-            }
-        }
-        std::cout << std::endl;
-    }
-}
+//     for (int i = 0; i <= p; i++)
+//     {
+//         if (i == 0)
+//         {
+//             for (int j = 0; j <= n; j++)
+//             {
+//                 std::cout << "*";
+//             }
+//         }
+//         else if (i == p)
+//         {
+//             for (int s = 0; s <= n; s++)
+//             {
+//                 std::cout << "*";
+//             }
+//         }
+//         else
+//         {
+//             for (int Y = 0; Y <= n; Y++)
+//             {
+//                 if (snake.tete.x == p && snake.tete.y == n)
+//                 {
+//                     std::cout << "O";
+//                 }
+//                 if (Y == 0)
+//                 {
+//                     std::cout << "*";
+//                 }
+//                 else if (Y == n)
+//                 {
+//                     std::cout << "*";
+//                 }
+//                 else
+//                 {
+//                     std::cout << " ";
+//                 }
+//             }
+//         }
+//         std::cout << std::endl;
+//     }
+// }
 
-affichage draw(plateau const &taille, snake const &s, position const &nourriture)
-{
-    // std::vector<std::vector<position>> table_de_table;
-    // std::vector<position> plateau;
-    // std::vector<position> nourri;
-    // std::vector<position> snake;
+// affichage draw(plateau const &taille, snake const &s, position const &nourriture)
+// {
+//     // std::vector<std::vector<position>> table_de_table;
+//     // std::vector<position> plateau;
+//     // std::vector<position> nourri;
+//     // std::vector<position> snake;
 
-    // table_de_table.push_back(plateau);
-    // table_de_table.push_back(nourri);
-    // table_de_table.push_back(snake);
+//     // table_de_table.push_back(plateau);
+//     // table_de_table.push_back(nourri);
+//     // table_de_table.push_back(snake);
 
-    affichage affichage;
+//     affichage affichage;
 
-    for (int y = 0; y < taille.height; ++y)
-    {
-        for (int x = 0; x < taille.width; ++x)
-        {
-            // comme pour les images et le pixels
-            position current{x, y};
-            bool bord = (x == 0 || x == taille.width - 1 || y == 0 || y == taille.height - 1);
+//     for (int y = 0; y < taille.height; ++y)
+//     {
+//         for (int x = 0; x < taille.width; ++x)
+//         {
+//             // comme pour les images et le pixels
+//             position current{x, y};
+//             bool bord = (x == 0 || x == taille.width - 1 || y == 0 || y == taille.height - 1);
 
-            if (bord == true)
-            {
-                std::cout << '*';
-                affichage.bordures.push_back(current);
-            }
+//             if (bord == true)
+//             {
+//                 std::cout << '*';
+//                 affichage.bordures.push_back(current);
+//             }
 
-            else if (current == s.tete)
-            {
-                std::cout << 'O';
-                affichage.snake.push_back(current);
-            }
+//             else if (current == s.tete)
+//             {
+//                 std::cout << 'O';
+//                 affichage.snake.push_back(current);
+//             }
 
-            else if (current == nourriture)
-            {
-                std::cout << '.';
-                affichage.nourriture.push_back(current);
-            }
+//             else if (current == nourriture)
+//             {
+//                 std::cout << '.';
+//                 affichage.nourriture.push_back(current);
+//             }
 
-            else
-            {
-                bool corps = false;
-                for (std::size_t i{0}; i < s.liste_position_snake.size(); i++)
-                {
-                    if (current == s.liste_position_snake[i])
-                    {
-                        corps = true;
-                        break;
-                    }
-                }
-                if (corps == true)
-                {
-                    std::cout << "o";
-                    affichage.snake.push_back(current);
-                }
-                else
-                {
-                    std::cout << " ";
-                }
-            }
-        }
-        std::cout << std::endl;
-    }
-    return affichage;
-}
+//             else
+//             {
+//                 bool corps = false;
+//                 for (std::size_t i{0}; i < s.liste_position_snake.size(); i++)
+//                 {
+//                     if (current == s.liste_position_snake[i])
+//                     {
+//                         corps = true;
+//                         break;
+//                     }
+//                 }
+//                 if (corps == true)
+//                 {
+//                     std::cout << "o";
+//                     affichage.snake.push_back(current);
+//                 }
+//                 else
+//                 {
+//                     std::cout << " ";
+//                 }
+//             }
+//         }
+//         std::cout << std::endl;
+//     }
+//     return affichage;
+// }
 
 int main()
 {
@@ -469,6 +464,7 @@ int main()
             // position ancienne_queue = mon_snake.liste_position_snake.empty();
             // Vide toutes les touches en attente sans bloquer la boucle de jeu
 
+
             while (std::optional<terminal_ctrl::KeyCode> const key{terminal_ctrl::get_key_non_blocking()})
             {
                 if (*key == terminal_ctrl::KeyCode::KEY_UP)
@@ -496,10 +492,8 @@ int main()
             }
 
             position ancienne_tete = mon_snake.tete;
-            bool mange = false;
             position ancienne_queue;
 
-            snake_deplacement_tete(mon_snake);
             if (mon_snake.liste_position_snake.empty())
             {
                 ancienne_queue = mon_snake.tete;
@@ -508,20 +502,14 @@ int main()
             {
                 ancienne_queue = mon_snake.liste_position_snake.back();
             }
+            snake_deplacement_tete(mon_snake);
             snake_corps_deplacement(mon_snake, ancienne_tete);
             if (mon_snake.tete == nourriture)
             {
-                mange = true;
-                manger_nourriture(mon_snake, ancienne_tete);
+                manger_nourriture(mon_snake, nourriture, ancienne_queue);
                 nourriture = spawn_food(mon_plateau, mon_snake);
             }
             // collisions
-
-            if (!mange)
-            {
-                snake_corps_deplacement(mon_snake, ancienne_tete);
-            }
-
             if (!limites_plateau(mon_snake, mon_plateau) || !limites_snake(mon_snake))
             {
                 running = false;
@@ -535,14 +523,7 @@ int main()
                 actuel.snake.push_back(mon_snake.liste_position_snake[k]);
             }
             std::vector<position> diff_nourriture = ajouter_differences(prec.nourriture, actuel.nourriture);
-
-            // std::vector<position> diff_snake = ajouter_differences(prec.snake, actuel.snake);
-
-            std::vector<position> cases_maj = prec.snake;
-            for (std::size_t i{0}; i < actuel.snake.size(); ++i)
-            {
-                cases_maj.push_back(actuel.snake[i]);
-            }
+            std::vector<position> diff_snake = ajouter_differences(prec.snake, actuel.snake);
             // mettre dans une fonction
             for (std::size_t i{0}; i < diff_nourriture.size(); ++i)
             {
@@ -562,9 +543,9 @@ int main()
                 }
             }
 
-            for (std::size_t i{0}; i < cases_maj.size(); ++i)
+            for (std::size_t i{0}; i < diff_snake.size(); ++i)
             {
-                position pos = cases_maj[i];
+                position pos = diff_snake[i];
                 terminal_ctrl::set_cursor_position(pos.x, pos.y);
                 if (pos == mon_snake.tete)
                 {

@@ -152,6 +152,54 @@ lib/random.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\snake.dir\build.make CMakeFiles/snake.dir/lib/random.cpp.s
 .PHONY : lib/random.cpp.s
 
+src/display.obj: src/display.cpp.obj
+.PHONY : src/display.obj
+
+# target to build an object file
+src/display.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\snake.dir\build.make CMakeFiles/snake.dir/src/display.cpp.obj
+.PHONY : src/display.cpp.obj
+
+src/display.i: src/display.cpp.i
+.PHONY : src/display.i
+
+# target to preprocess a source file
+src/display.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\snake.dir\build.make CMakeFiles/snake.dir/src/display.cpp.i
+.PHONY : src/display.cpp.i
+
+src/display.s: src/display.cpp.s
+.PHONY : src/display.s
+
+# target to generate assembly for a file
+src/display.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\snake.dir\build.make CMakeFiles/snake.dir/src/display.cpp.s
+.PHONY : src/display.cpp.s
+
+src/limites.obj: src/limites.cpp.obj
+.PHONY : src/limites.obj
+
+# target to build an object file
+src/limites.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\snake.dir\build.make CMakeFiles/snake.dir/src/limites.cpp.obj
+.PHONY : src/limites.cpp.obj
+
+src/limites.i: src/limites.cpp.i
+.PHONY : src/limites.i
+
+# target to preprocess a source file
+src/limites.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\snake.dir\build.make CMakeFiles/snake.dir/src/limites.cpp.i
+.PHONY : src/limites.cpp.i
+
+src/limites.s: src/limites.cpp.s
+.PHONY : src/limites.s
+
+# target to generate assembly for a file
+src/limites.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\snake.dir\build.make CMakeFiles/snake.dir/src/limites.cpp.s
+.PHONY : src/limites.cpp.s
+
 src/main.obj: src/main.cpp.obj
 .PHONY : src/main.obj
 
@@ -188,6 +236,12 @@ help:
 	@echo ... lib/random.obj
 	@echo ... lib/random.i
 	@echo ... lib/random.s
+	@echo ... src/display.obj
+	@echo ... src/display.i
+	@echo ... src/display.s
+	@echo ... src/limites.obj
+	@echo ... src/limites.i
+	@echo ... src/limites.s
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s

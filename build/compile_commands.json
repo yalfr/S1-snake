@@ -10,5 +10,17 @@
   "command": "C:\\mingw64\\bin\\g++.exe  @CMakeFiles\\snake.dir\\includes_CXX.rsp -g -o CMakeFiles\\snake.dir\\lib\\random.cpp.obj -c D:\\Yaelle\\Ab-ecole\\Superieur\\ESIEE-E3\\Cours\\Info\\C++\\projet\\S1-snake\\lib\\random.cpp",
   "file": "D:/Yaelle/Ab-ecole/Superieur/ESIEE-E3/Cours/Info/C++/projet/S1-snake/lib/random.cpp",
   "output": "CMakeFiles/snake.dir/lib/random.cpp.obj"
+},
+{
+  "directory": "D:/Yaelle/Ab-ecole/Superieur/ESIEE-E3/Cours/Info/C++/projet/S1-snake/build",
+  "command": "C:\\mingw64\\bin\\g++.exe  @CMakeFiles\\snake.dir\\includes_CXX.rsp -g -o CMakeFiles\\snake.dir\\src\\display.cpp.obj -c D:\\Yaelle\\Ab-ecole\\Superieur\\ESIEE-E3\\Cours\\Info\\C++\\projet\\S1-snake\\src\\display.cpp",
+  "file": "D:/Yaelle/Ab-ecole/Superieur/ESIEE-E3/Cours/Info/C++/projet/S1-snake/src/display.cpp",
+  "output": "CMakeFiles/snake.dir/src/display.cpp.obj"
+},
+{
+  "directory": "D:/Yaelle/Ab-ecole/Superieur/ESIEE-E3/Cours/Info/C++/projet/S1-snake/build",
+  "command": "C:\\mingw64\\bin\\g++.exe  @CMakeFiles\\snake.dir\\includes_CXX.rsp -g -o CMakeFiles\\snake.dir\\src\\limites.cpp.obj -c D:\\Yaelle\\Ab-ecole\\Superieur\\ESIEE-E3\\Cours\\Info\\C++\\projet\\S1-snake\\src\\limites.cpp",
+  "file": "D:/Yaelle/Ab-ecole/Superieur/ESIEE-E3/Cours/Info/C++/projet/S1-snake/src/limites.cpp",
+  "output": "CMakeFiles/snake.dir/src/limites.cpp.obj"
 }
 ]

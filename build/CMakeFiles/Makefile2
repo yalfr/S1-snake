@@ -106,12 +106,12 @@ _deps/terminal_ctrl-build/clean:
 CMakeFiles/snake.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\snake.dir\build.make CMakeFiles/snake.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\snake.dir\build.make CMakeFiles/snake.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\Yaelle\Ab-ecole\Superieur\ESIEE-E3\Cours\Info\C++\projet\S1-snake\build\CMakeFiles --progress-num=1,2,3 "Built target snake"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\Yaelle\Ab-ecole\Superieur\ESIEE-E3\Cours\Info\C++\projet\S1-snake\build\CMakeFiles --progress-num=1,2,3,4,5 "Built target snake"
 .PHONY : CMakeFiles/snake.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/snake.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start D:\Yaelle\Ab-ecole\Superieur\ESIEE-E3\Cours\Info\C++\projet\S1-snake\build\CMakeFiles 3
+	$(CMAKE_COMMAND) -E cmake_progress_start D:\Yaelle\Ab-ecole\Superieur\ESIEE-E3\Cours\Info\C++\projet\S1-snake\build\CMakeFiles 5
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/snake.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start D:\Yaelle\Ab-ecole\Superieur\ESIEE-E3\Cours\Info\C++\projet\S1-snake\build\CMakeFiles 0
 .PHONY : CMakeFiles/snake.dir/rule
@@ -123,7 +123,7 @@ snake: CMakeFiles/snake.dir/rule
 # codegen rule for target.
 CMakeFiles/snake.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\snake.dir\build.make CMakeFiles/snake.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\Yaelle\Ab-ecole\Superieur\ESIEE-E3\Cours\Info\C++\projet\S1-snake\build\CMakeFiles --progress-num=1,2,3 "Finished codegen for target snake"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\Yaelle\Ab-ecole\Superieur\ESIEE-E3\Cours\Info\C++\projet\S1-snake\build\CMakeFiles --progress-num=1,2,3,4,5 "Finished codegen for target snake"
 .PHONY : CMakeFiles/snake.dir/codegen
 
 # clean rule for target.

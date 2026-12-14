@@ -1,40 +1,63 @@
 #include "display.hpp"
-
+#include "type.hpp"
 #include <iostream>
 #include "random.hpp"
 
-void display_plateau(plateau taille)
-{
-    int n = taille.height - 1;
-    int p = taille.width - 1;
 
-    for (int i = 0; i <= p; i++)
+affichage draw(plateau const &taille, snake const &s, position const &nourriture)
+{
+    // std::vector<std::vector<position>> table_de_table;
+    // std::vector<position> plateau;
+    // std::vector<position> nourri;
+    // std::vector<position> snake;
+
+    // table_de_table.push_back(plateau);
+    // table_de_table.push_back(nourri);
+    // table_de_table.push_back(snake);
+
+    affichage affichage;
+
+    for (int y = 0; y < taille.height; ++y)
     {
-        if (i == 0)
+        for (int x = 0; x < taille.width; ++x)
         {
-            for (int j = 0; j <= n; j++)
+            // comme pour les images et le pixels
+            position current{x, y};
+            bool bord = (x == 0 || x == taille.width - 1 || y == 0 || y == taille.height - 1);
+
+            if (bord == true)
             {
-                std::cout << "*";
+                std::cout << '*';
+                affichage.bordures.push_back(current);
             }
-        }
-        else if (i == p)
-        {
-            for (int s = 0; s <= n; s++)
+
+            else if (current == s.tete)
             {
-                std::cout << "*";
+                std::cout << 'O';
+                affichage.snake.push_back(current);
             }
-        }
-        else
-        {
-            for (int Y = 0; Y <= n; Y++)
+
+            else if (current == nourriture)
             {
-                if (Y == 0)
+                std::cout << '.';
+                affichage.nourriture.push_back(current);
+            }
+
+            else
+            {
+                bool corps = false;
+                for (std::size_t i{0}; i < s.liste_position_snake.size(); i++)
                 {
-                    std::cout << "*";
+                    if (current == s.liste_position_snake[i])
+                    {
+                        corps = true;
+                        break;
+                    }
                 }
-                else if (Y == n)
+                if (corps == true)
                 {
-                    std::cout << "*";
+                    std::cout << "o";
+                    affichage.snake.push_back(current);
                 }
                 else
                 {
@@ -44,91 +67,5 @@ void display_plateau(plateau taille)
         }
         std::cout << std::endl;
     }
-}
-
-position display_nourriture(plateau taille, snake &s)
-{
-    int a = taille.height;
-    int b = taille.width;
-
-    int A = random_int(2, a);
-    int B = random_int(2, b);
-
-    position nourriture = {A, B};
-
-    if (s.tete == nourriture)
-    {
-        A++;
-    }
-    for (std::size_t i{0}; i < s.liste_position_snake.size(); i++)
-    {
-        if (s.liste_position_snake[i].x == A && s.liste_position_snake[i].y == B)
-        {
-            A++;
-        }
-    }
-
-    int n = taille.height - 1;
-    int p = taille.width - 1;
-    for (int i = 0; i <= p; i++)
-    {
-        if (i == A)
-        {
-            for (int Y = 0; Y <= n; Y++)
-            {
-                if (Y == B)
-                {
-                    std::cout << ".";
-                }
-            }
-        }
-    }
-    return nourriture;
-}
-
-void display_snake(snake &snake, plateau taille)
-{
-    int n = taille.height - 1;
-    int p = taille.width - 1;
-
-    for (int i = 0; i <= p; i++)
-    {
-        if (i == 0)
-        {
-            for (int j = 0; j <= n; j++)
-            {
-                std::cout << "*";
-            }
-        }
-        else if (i == p)
-        {
-            for (int s = 0; s <= n; s++)
-            {
-                std::cout << "*";
-            }
-        }
-        else
-        {
-            for (int Y = 0; Y <= n; Y++)
-            {
-                if (snake.tete.x == p && snake.tete.y == n)
-                {
-                    std::cout << "O";
-                }
-                if (Y == 0)
-                {
-                    std::cout << "*";
-                }
-                else if (Y == n)
-                {
-                    std::cout << "*";
-                }
-                else
-                {
-                    std::cout << " ";
-                }
-            }
-        }
-        std::cout << std::endl;
-    }
+    return affichage;
 }
