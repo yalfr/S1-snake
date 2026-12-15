@@ -172,21 +172,6 @@ int main()
         affichage prec = draw(mon_plateau, mon_snake, nourriture);
         while (running)
         {
-            // Gamestate game { create game (width : 25, height:25, spawn: {.x=10, .y=})}
-            // replacer le curseur en haut pour redessiner par dessus
-            // redessiner que ce qui a changé, grille buffer, ou alors stocker le premier draw et ensuite
-            // draw(mon_plateau, mon_snake, nourriture);
-            // std::vector<std::vector<position>> table = draw(mon_plateau, mon_snake, nourriture);
-
-            // std::vector<position> plateau = table[0];
-            // std::vector<position> nourri = table[0];
-            // std::vector<position> snakec = table[0];
-
-            // Efface l'écran et replace le curseur en haut à gauche
-            // terminal_ctrl::clear_screen();
-            // position ancienne_tete = mon_snake.tete;
-            // position ancienne_queue = mon_snake.liste_position_snake.empty();
-            // Vide toutes les touches en attente sans bloquer la boucle de jeu
 
             while (std::optional<terminal_ctrl::KeyCode> const key{terminal_ctrl::get_key_non_blocking()})
             {
