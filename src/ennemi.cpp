@@ -23,27 +23,16 @@ position ennemi_deplacement(ennemi &e)
     return e.corps;
 }
 
-bool limites_ennemi_plateau(ennemi &e, plateau plateau)
+void limites_ennemi_plateau(ennemi &e, plateau p)
 {
-    bool verif = true;
-
-    if (e.corps.x == 1)
-    {
-        e.current_direction = Direction::Down;
-    }
-    else if (e.corps.y == 1)
-    {
+    if (e.current_direction == Direction::Left && e.corps.x <= 1)
         e.current_direction = Direction::Right;
-    }
-    else if (e.corps.x == plateau.width - 2)
-    {
-        e.current_direction = Direction::Up;
-    }
-    else if (e.corps.y == plateau.height - 2)
-    {
+    else if (e.current_direction == Direction::Right && e.corps.x >= p.width - 2)
         e.current_direction = Direction::Left;
-    }
-    return verif;
+    else if (e.current_direction == Direction::Up && e.corps.y <= 1)
+        e.current_direction = Direction::Down;
+    else if (e.current_direction == Direction::Down && e.corps.y >= p.height - 2)
+        e.current_direction = Direction::Up;
 }
 
 bool limites_ennemi_nourriture(ennemi &e, position nourriture)

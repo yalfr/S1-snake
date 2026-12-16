@@ -161,10 +161,6 @@ int main()
                 limites_ennemi_plateau(mon_ennemi, mon_plateau);
                 ennemi_deplacement(mon_ennemi);
             }
-            if (mode && !ennemi_sur_snake(mon_ennemi, mon_snake))
-            {
-                running = false;
-            }
 
             // évolution de la taille du snake si la nourriture est mangée
             if (mon_snake.tete == nourriture)
@@ -173,6 +169,10 @@ int main()
                 nourriture = spawn_food(mon_plateau, mon_snake);
             }
             snake_corps_deplacement(mon_snake, ancienne_tete);
+            if (mode && !ennemi_sur_snake(mon_ennemi, mon_snake))
+            {
+                running = false;
+            }
             // collisions
             if (!limites_plateau(mon_snake, mon_plateau) || !limites_snake(mon_snake))
             {
