@@ -6,58 +6,8 @@
 #include "display.hpp"
 #include "type.hpp"
 #include "limites.hpp"
-
-void debut_snake(snake &s)
-{
-    s.tete = {2, 2};
-    s.nb_rond = 1;
-};
-
-position snake_deplacement_tete(snake &s)
-{
-    if (s.current_direction == Direction::Right)
-    {
-        s.tete.x++;
-    }
-    else if (s.current_direction == Direction::Left)
-    {
-        s.tete.x--;
-    }
-    else if (s.current_direction == Direction::Up)
-    {
-        s.tete.y--;
-    }
-    else if (s.current_direction == Direction::Down)
-    {
-        s.tete.y++;
-    }
-
-    return s.tete;
-}
-
-void snake_corps_deplacement(snake &s, position ancienne_tete)
-{
-    if (s.liste_position_snake.empty())
-    {
-        return;
-    }
-
-    for (std::size_t i = s.liste_position_snake.size() - 1; i > 0; --i)
-    {
-        s.liste_position_snake[i] = s.liste_position_snake[i - 1];
-    }
-
-    s.liste_position_snake[0] = ancienne_tete;
-}
-
-void manger_nourriture(snake &s, position nourriture, position ancienne_queue)
-{
-    if (s.tete == nourriture)
-    {
-        s.nb_rond++;
-        s.liste_position_snake.push_back(ancienne_queue);
-    }
-}
+#include "snake.hpp"
+#include "ennemi.hpp"
 
 position spawn_food(plateau &plateau, snake &mon_snake)
 {
@@ -88,53 +38,14 @@ position spawn_food(plateau &plateau, snake &mon_snake)
     return nourriture;
 }
 
-std::vector<position> ajouter_differences(std::vector<position> const &a,
-                                          std::vector<position> const &b)
-{
-    std::vector<position> difference;
-    for (std::size_t i{0}; i < a.size(); ++i)
-    {
-        bool dans_b = false;
-        for (std::size_t y{0}; y < b.size(); ++y)
-        {
-            if (a[i] == b[y])
-            {
-                dans_b = true;
-                break;
-            }
-        }
-        if (!dans_b)
-        {
-            difference.push_back(a[i]);
-        }
-    }
-    for (std::size_t y{0}; y < b.size(); ++y)
-    {
-        bool dans_a = false;
-        for (std::size_t i{0}; i < a.size(); ++i)
-        {
-            if (b[y] == a[i])
-            {
-                dans_a = true;
-                break;
-            }
-        }
-        if (!dans_a)
-        {
-            difference.push_back(b[y]);
-        }
-    }
-
-    return difference;
-}
-
 int main()
 {
     {
-        // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
-
+        // menu de démarrage
         int width{0};
         int height{0};
+        int vitesse{0};
+
         std::cout << "Bienvenue dans le jeu du Snake" << std::endl;
         std::cout << "Choisissez la taille du plateau :" << std::endl;
         std::cout << "quelle hauteur voulez-vous pour le plateau ?" << std::endl;
@@ -154,32 +65,45 @@ int main()
             std::cout << "quelle hauteur voulez-vous pour le plateau ?" << std::endl;
             std::cin >> height;
         }
+
+        std::cout << "quelle vitesse voulez-vous pour le jeu ?" << std::endl;
+        std::cin >> vitesse;
+
+        bool mode;
+        std::cout << "voulez-vous un ennemi ? (1 = Oui, 0 = Non) :" << std::endl;
+        std::cin >> mode;
+
         terminal_ctrl::RawModeGuard raw_mode{};
         terminal_ctrl::save_default_attributes();
-
-        // Cache le curseur pour éviter les clignotements pendant le redessin.
         terminal_ctrl::set_cursor_visibility(false);
 
-        // hauteur et largeur personnalisées
+        // création du plateau de démarrage
         plateau mon_plateau{width, height};
         snake mon_snake;
+        ennemi mon_ennemi;
+
+        if (mode)
+        {
+            mon_ennemi.corps = {width / 2, height / 2};
+        }
         debut_snake(mon_snake);
         position nourriture{random_int(2, width - 2), random_int(2, height - 2)};
         bool running{true};
-        // display_plateau(mon_plateau);
+
+        // ce plateau devient le plateau précédent, pour pouvoir le comparer ensuite au plateau actuel
         terminal_ctrl::clear_screen();
         terminal_ctrl::set_cursor_position(0, 0);
-        affichage prec = draw(mon_plateau, mon_snake, nourriture);
+        affichage prec = draw(mon_plateau, mon_snake, nourriture, mode, mon_ennemi);
+
         while (running)
         {
 
+            // ajout des contrôles avec les flèches du clavier
             while (std::optional<terminal_ctrl::KeyCode> const key{terminal_ctrl::get_key_non_blocking()})
             {
                 if (*key == terminal_ctrl::KeyCode::KEY_UP)
                 {
                     mon_snake.current_direction = Direction::Up;
-                    // snake_corps_deplacement(mon_snake, ancienne_tete);
-                    // manger_nourriture(mon_snake, nourriture, ancienn)
                 }
                 else if (*key == terminal_ctrl::KeyCode::KEY_DOWN)
                 {
@@ -199,6 +123,7 @@ int main()
                 }
             }
 
+            // mouvements du snake
             position ancienne_tete = mon_snake.tete;
             position ancienne_queue;
 
@@ -211,6 +136,37 @@ int main()
                 ancienne_queue = mon_snake.liste_position_snake.back();
             }
             snake_deplacement_tete(mon_snake);
+
+            if (mode)
+            {
+                int a = random_int(0, 3);
+                if (a == 0)
+                {
+                    mon_ennemi.current_direction = Direction::Right;
+                }
+                else if (a == 1)
+                {
+                    mon_ennemi.current_direction = Direction::Left;
+                }
+                else if (a == 2)
+                {
+                    mon_ennemi.current_direction = Direction::Up;
+                }
+                else
+                {
+                    mon_ennemi.current_direction = Direction::Down;
+                }
+
+                limites_ennemi_nourriture(mon_ennemi, nourriture);
+                limites_ennemi_plateau(mon_ennemi, mon_plateau);
+                ennemi_deplacement(mon_ennemi);
+            }
+            if (mode && !ennemi_sur_snake(mon_ennemi, mon_snake))
+            {
+                running = false;
+            }
+
+            // évolution de la taille du snake si la nourriture est mangée
             if (mon_snake.tete == nourriture)
             {
                 manger_nourriture(mon_snake, nourriture, ancienne_queue);
@@ -222,125 +178,40 @@ int main()
             {
                 running = false;
             }
-
+            // création du plateau actuel
             affichage actuel;
             actuel.bordures = prec.bordures;
             actuel.nourriture.push_back(nourriture);
-            // actuel.snake.push_back(mon_snake.tete);
             actuel.tete.push_back(mon_snake.tete);
+            if (mode)
+            {
+                actuel.ennemi.push_back(mon_ennemi.corps);
+            }
             for (std::size_t k{0}; k < mon_snake.liste_position_snake.size(); ++k)
             {
                 actuel.snake.push_back(mon_snake.liste_position_snake[k]);
             }
-
+            // calcul des différences entre le plateau précédent et le plateau actuel
             std::vector<position> diff_nourriture = ajouter_differences(prec.nourriture, actuel.nourriture);
             std::vector<position> diff_snake = ajouter_differences(prec.snake, actuel.snake);
             std::vector<position> diff_tete = ajouter_differences(prec.tete, actuel.tete);
+            std::vector<position> diff_ennemi = ajouter_differences(prec.ennemi, actuel.ennemi);
 
-            // mettre dans une fonction
-            for (std::size_t i{0}; i < diff_nourriture.size(); ++i)
-            {
-                position pos = diff_nourriture[i];
-                terminal_ctrl::set_cursor_position(pos.x + 1, pos.y + 1);
-                bool est_corps = false;
-                for (std::size_t k{0}; k < mon_snake.liste_position_snake.size(); ++k)
-                {
-                    if (pos == mon_snake.liste_position_snake[k])
-                    {
-                        est_corps = true;
-                        break;
-                    }
-                }
-                if (est_corps)
-                {
-                    std::cout << 'o';
-                }
+            // réécriture de tout ce qui change dans le plateau actuel
+            affichage_diff(diff_nourriture, mon_snake, nourriture, mode, mon_ennemi);
+            affichage_diff(diff_snake, mon_snake, nourriture, mode, mon_ennemi);
+            affichage_diff(diff_tete, mon_snake, nourriture, mode, mon_ennemi);
+            affichage_diff(diff_ennemi, mon_snake, nourriture, mode, mon_ennemi);
 
-                else if (pos == mon_snake.tete)
-                {
-                    std::cout << 'O';
-                }
-                else if (pos == nourriture)
-                {
-                    std::cout << '.';
-                }
-                else
-                {
-                    std::cout << ' ';
-                }
-            }
-
-            for (std::size_t i{0}; i < diff_snake.size(); ++i)
-            {
-                position pos = diff_snake[i];
-                terminal_ctrl::set_cursor_position(pos.x + 1, pos.y + 1);
-                bool est_corps = false;
-                for (std::size_t k{0}; k < mon_snake.liste_position_snake.size(); ++k)
-                {
-                    if (pos == mon_snake.liste_position_snake[k])
-                    {
-                        est_corps = true;
-                        break;
-                    }
-                }
-                if (est_corps)
-                {
-                    std::cout << 'o';
-                }
-
-                else if (pos == mon_snake.tete)
-                {
-                    std::cout << 'O';
-                }
-                else if (pos == nourriture)
-                {
-                    std::cout << '.';
-                }
-                else
-                {
-                    std::cout << ' ';
-                }
-            }
-
-            for (std::size_t i{0}; i < diff_tete.size(); ++i)
-            {
-                position pos = diff_tete[i];
-                terminal_ctrl::set_cursor_position(pos.x + 1, pos.y + 1);
-                bool est_corps = false;
-                for (std::size_t k{0}; k < mon_snake.liste_position_snake.size(); ++k)
-                {
-                    if (pos == mon_snake.liste_position_snake[k])
-                    {
-                        est_corps = true;
-                        break;
-                    }
-                }
-                if (est_corps)
-                {
-                    std::cout << 'o';
-                }
-
-                else if (pos == mon_snake.tete)
-                {
-                    std::cout << 'O';
-                }
-                else if (pos == nourriture)
-                {
-                    std::cout << '.';
-                }
-                else
-                {
-                    std::cout << ' ';
-                }
-            }
-
-            // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
-            std::this_thread::sleep_for(std::chrono::milliseconds(200));
+            std::this_thread::sleep_for(std::chrono::milliseconds(vitesse));
             prec = actuel;
         }
         terminal_ctrl::restore_default_attributes();
         terminal_ctrl::set_cursor_visibility(true);
         terminal_ctrl::clear_screen();
-        std::cout << "fin " << mon_snake.nb_rond - 1 << std::endl;
+
+        // affichage de fin
+        std::cout << "GAME OVER " << std::endl;
+        std::cout << "Score Final :  " << mon_snake.nb_rond - 1 << " points" << std::endl;
     }
 }

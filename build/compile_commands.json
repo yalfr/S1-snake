@@ -22,5 +22,17 @@
   "command": "C:\\mingw64\\bin\\g++.exe  @CMakeFiles\\snake.dir\\includes_CXX.rsp -g -o CMakeFiles\\snake.dir\\src\\limites.cpp.obj -c D:\\Yaelle\\Ab-ecole\\Superieur\\ESIEE-E3\\Cours\\Info\\C++\\projet\\S1-snake\\src\\limites.cpp",
   "file": "D:/Yaelle/Ab-ecole/Superieur/ESIEE-E3/Cours/Info/C++/projet/S1-snake/src/limites.cpp",
   "output": "CMakeFiles/snake.dir/src/limites.cpp.obj"
+},
+{
+  "directory": "D:/Yaelle/Ab-ecole/Superieur/ESIEE-E3/Cours/Info/C++/projet/S1-snake/build",
+  "command": "C:\\mingw64\\bin\\g++.exe  @CMakeFiles\\snake.dir\\includes_CXX.rsp -g -o CMakeFiles\\snake.dir\\src\\snake.cpp.obj -c D:\\Yaelle\\Ab-ecole\\Superieur\\ESIEE-E3\\Cours\\Info\\C++\\projet\\S1-snake\\src\\snake.cpp",
+  "file": "D:/Yaelle/Ab-ecole/Superieur/ESIEE-E3/Cours/Info/C++/projet/S1-snake/src/snake.cpp",
+  "output": "CMakeFiles/snake.dir/src/snake.cpp.obj"
+},
+{
+  "directory": "D:/Yaelle/Ab-ecole/Superieur/ESIEE-E3/Cours/Info/C++/projet/S1-snake/build",
+  "command": "C:\\mingw64\\bin\\g++.exe  @CMakeFiles\\snake.dir\\includes_CXX.rsp -g -o CMakeFiles\\snake.dir\\src\\ennemi.cpp.obj -c D:\\Yaelle\\Ab-ecole\\Superieur\\ESIEE-E3\\Cours\\Info\\C++\\projet\\S1-snake\\src\\ennemi.cpp",
+  "file": "D:/Yaelle/Ab-ecole/Superieur/ESIEE-E3/Cours/Info/C++/projet/S1-snake/src/ennemi.cpp",
+  "output": "CMakeFiles/snake.dir/src/ennemi.cpp.obj"
 }
 ]

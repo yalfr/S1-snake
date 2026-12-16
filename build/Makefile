@@ -176,6 +176,30 @@ src/display.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\snake.dir\build.make CMakeFiles/snake.dir/src/display.cpp.s
 .PHONY : src/display.cpp.s
 
+src/ennemi.obj: src/ennemi.cpp.obj
+.PHONY : src/ennemi.obj
+
+# target to build an object file
+src/ennemi.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\snake.dir\build.make CMakeFiles/snake.dir/src/ennemi.cpp.obj
+.PHONY : src/ennemi.cpp.obj
+
+src/ennemi.i: src/ennemi.cpp.i
+.PHONY : src/ennemi.i
+
+# target to preprocess a source file
+src/ennemi.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\snake.dir\build.make CMakeFiles/snake.dir/src/ennemi.cpp.i
+.PHONY : src/ennemi.cpp.i
+
+src/ennemi.s: src/ennemi.cpp.s
+.PHONY : src/ennemi.s
+
+# target to generate assembly for a file
+src/ennemi.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\snake.dir\build.make CMakeFiles/snake.dir/src/ennemi.cpp.s
+.PHONY : src/ennemi.cpp.s
+
 src/limites.obj: src/limites.cpp.obj
 .PHONY : src/limites.obj
 
@@ -224,6 +248,30 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\snake.dir\build.make CMakeFiles/snake.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/snake.obj: src/snake.cpp.obj
+.PHONY : src/snake.obj
+
+# target to build an object file
+src/snake.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\snake.dir\build.make CMakeFiles/snake.dir/src/snake.cpp.obj
+.PHONY : src/snake.cpp.obj
+
+src/snake.i: src/snake.cpp.i
+.PHONY : src/snake.i
+
+# target to preprocess a source file
+src/snake.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\snake.dir\build.make CMakeFiles/snake.dir/src/snake.cpp.i
+.PHONY : src/snake.cpp.i
+
+src/snake.s: src/snake.cpp.s
+.PHONY : src/snake.s
+
+# target to generate assembly for a file
+src/snake.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\snake.dir\build.make CMakeFiles/snake.dir/src/snake.cpp.s
+.PHONY : src/snake.cpp.s
+
 # Help Target
 help:
 	@echo The following are some of the valid targets for this Makefile:
@@ -239,12 +287,18 @@ help:
 	@echo ... src/display.obj
 	@echo ... src/display.i
 	@echo ... src/display.s
+	@echo ... src/ennemi.obj
+	@echo ... src/ennemi.i
+	@echo ... src/ennemi.s
 	@echo ... src/limites.obj
 	@echo ... src/limites.i
 	@echo ... src/limites.s
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s
+	@echo ... src/snake.obj
+	@echo ... src/snake.i
+	@echo ... src/snake.s
 .PHONY : help
 
 

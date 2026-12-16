@@ -40,4 +40,11 @@ struct affichage
     std::vector<position> nourriture;
     std::vector<position> snake;
     std::vector<position> tete;
+    std::vector<position> ennemi;
+};
+
+struct ennemi
+{
+    position corps{};
+    Direction current_direction{};
 };

@@ -487,4 +487,6 @@ CMakeFiles/snake.dir/src/main.cpp.obj: \
  C:/mingw64/x86_64-w64-mingw32/include/sec_api/conio_s.h \
  D:\Yaelle\Ab-ecole\Superieur\ESIEE-E3\Cours\Info\C++\projet\S1-snake\src\display.hpp \
  D:\Yaelle\Ab-ecole\Superieur\ESIEE-E3\Cours\Info\C++\projet\S1-snake\src\type.hpp \
- D:\Yaelle\Ab-ecole\Superieur\ESIEE-E3\Cours\Info\C++\projet\S1-snake\src\limites.hpp
+ D:\Yaelle\Ab-ecole\Superieur\ESIEE-E3\Cours\Info\C++\projet\S1-snake\src\ennemi.hpp \
+ D:\Yaelle\Ab-ecole\Superieur\ESIEE-E3\Cours\Info\C++\projet\S1-snake\src\limites.hpp \
+ D:\Yaelle\Ab-ecole\Superieur\ESIEE-E3\Cours\Info\C++\projet\S1-snake\src\snake.hpp
